@@ -4,23 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NaveenMatka</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f4f4;color:#222}
-header{background:#c90018;color:white;text-align:center;padding:18px;font-size:26px;font-weight:bold}
-nav{background:#171717;color:white;padding:12px;text-align:center}
+header{background:#c90018;color:white;text-align:center;padding:20px;font-size:27px;font-weight:bold}
+nav{background:#171717;color:white;text-align:center;padding:13px}
 .container{max-width:900px;margin:20px auto;padding:12px}
-.card{background:white;border:1px solid #ddd;border-radius:8px;padding:16px;margin-bottom:12px}
-.market{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.card{background:white;border:1px solid #ddd;border-radius:8px;padding:18px;margin-bottom:12px}
+.market{display:flex;justify-content:space-between;align-items:center}
 .result{font-weight:bold;color:#c90018}
-button{background:#c90018;color:white;border:0;padding:12px 18px;border-radius:5px;cursor:pointer}
-input{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccc;border-radius:5px}
+button{background:#c90018;color:white;border:0;padding:13px 20px;border-radius:5px;cursor:pointer}
+input{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccc;border-radius:5px}
 .hidden{display:none}
-h2{margin-top:0}
+.notice{background:#fff0f0;border-left:4px solid #c90018;padding:13px}
+#loginMessage{overflow-wrap:anywhere;color:#c90018;font-weight:bold}
 footer{background:#171717;color:white;text-align:center;padding:20px;margin-top:30px}
-.notice{background:#fff0f0;border-left:4px solid #c90018;padding:12px}
 </style>
 </head>
+
 <body>
 
 <header>NAVEENMATKA</header>
@@ -29,25 +31,30 @@ footer{background:#171717;color:white;text-align:center;padding:20px;margin-top:
 <div class="container" id="publicPage">
 <h2>Market Results</h2>
 <div id="markets"></div>
+
 <div class="card notice">
-Welcome to NaveenMatka. सभी Market Results एक ही जगह देखने के लिए आपका स्वागत है।
+Welcome to NaveenMatka. यहाँ विभिन्न Markets के Results एक ही जगह देख सकते हैं।
 </div>
-<button onclick="showLogin()">Super Admin Login</button>
+
+<button onclick="showLogin()">SUPER ADMIN LOGIN</button>
 </div>
 
 <div class="container hidden" id="loginPage">
 <div class="card">
 <h2>Super Admin Login</h2>
-<p>Firebase में बनाया हुआ Email और Password डालें।</p>
+
 <form id="loginForm">
-<label>Email</label>
-<input id="email" type="email" required placeholder="Enter email">
+<label>Email Address</label>
+<input id="email" type="email" required placeholder="Enter your email">
+
 <label>Password</label>
 <input id="password" type="password" required placeholder="Enter password">
-<button type="submit">LOGIN</button>
+
+<button id="loginButton" type="submit">LOGIN</button>
 </form>
+
 <p id="loginMessage"></p>
-<button onclick="showHome()">Back to Website</button>
+<button onclick="showHome()">BACK TO WEBSITE</button>
 </div>
 </div>
 
@@ -55,7 +62,6 @@ Welcome to NaveenMatka. सभी Market Results एक ही जगह दे�
 <div class="card">
 <h2>Super Admin Dashboard</h2>
 <p>Super Admin Login Successful!</p>
-<p>Welcome to NaveenMatka Control Panel.</p>
 <hr>
 <h3>Management Options</h3>
 <p>Market Management — Coming Next</p>
@@ -76,31 +82,45 @@ const marketNames = [
 "Sridevi","Time Bazar","Milan Day","Rajdhani Day",
 "Kalyan","Sridevi Night","Milan Night"
 ];
-document.getElementById("markets").innerHTML = marketNames.map(name => `
+
+document.getElementById("markets").innerHTML =
+marketNames.map(name => `
 <div class="card market">
 <strong>${name}</strong>
 <span class="result">--- --- ---</span>
-</div>`).join("");
+</div>
+`).join("");
 
-function showLogin(){
+window.showLogin = function(){
 document.getElementById("publicPage").classList.add("hidden");
 document.getElementById("loginPage").classList.remove("hidden");
-}
-function showHome(){
+};
+
+window.showHome = function(){
 document.getElementById("loginPage").classList.add("hidden");
 document.getElementById("publicPage").classList.remove("hidden");
-}
-function showDashboard(){
+};
+
+window.showDashboard = function(){
 document.getElementById("publicPage").classList.add("hidden");
 document.getElementById("loginPage").classList.add("hidden");
 document.getElementById("dashboard").classList.remove("hidden");
-}
+};
 </script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBm0pMBDIRQ-OxQVo5qnaXCxSOCJWmS7YU",
@@ -116,35 +136,79 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+const form = document.getElementById("loginForm");
 const message = document.getElementById("loginMessage");
+const loginButton = document.getElementById("loginButton");
 
-document.getElementById("loginForm").addEventListener("submit", async (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  message.textContent = "Checking login...";
 
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  try {
-    const credential = await signInWithEmailAndPassword(auth, email, password);
-    const roleDoc = await getDoc(doc(db, "roles", credential.user.uid));
+  message.textContent = "Please wait, checking login...";
+  loginButton.disabled = true;
 
-    if (roleDoc.exists() && roleDoc.data().role === "superadmin") {
-      message.textContent = "";
-      showDashboard();
-    } else {
+  try {
+    const credential = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    message.textContent = "Login successful. Checking permissions...";
+
+    try {
+      const roleRef = doc(db, "roles", credential.user.uid);
+      const roleSnapshot = await getDoc(roleRef);
+
+      if (
+        roleSnapshot.exists() &&
+        roleSnapshot.data().role === "superadmin"
+      ) {
+        message.textContent = "";
+        window.showDashboard();
+      } else {
+        await signOut(auth);
+        message.textContent =
+          "ACCESS DENIED: Super Admin permission nahi mili.";
+      }
+    } catch (roleError) {
       await signOut(auth);
-      message.textContent = "Access Denied: Super Admin permission nahi hai.";
+      message.textContent =
+        "ROLE CHECK ERROR: " + roleError.code;
     }
+
   } catch (error) {
-    message.textContent = error.code;
+    const errors = {
+      "auth/invalid-email": "Email address galat hai.",
+      "auth/user-not-found": "Is email ka account nahi mila.",
+      "auth/wrong-password": "Password galat hai.",
+      "auth/invalid-credential": "Email ya Password galat hai.",
+      "auth/invalid-login-credentials": "Email ya Password galat hai.",
+      "auth/too-many-requests": "Bahut attempts hue. Thodi der baad try karein.",
+      "auth/network-request-failed": "Internet connection check karein.",
+      "auth/operation-not-allowed": "Firebase Email/Password login enabled nahi hai.",
+      "auth/unauthorized-domain": "Firebase mein website domain authorize nahi hai."
+    };
+
+    message.textContent =
+      errors[error.code] ||
+      "ERROR: " + error.code + " - " + error.message;
+
+  } finally {
+    loginButton.disabled = false;
   }
 });
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
-  await signOut(auth);
-  document.getElementById("dashboard").classList.add("hidden");
-  showHome();
+  try {
+    await signOut(auth);
+    document.getElementById("dashboard").classList.add("hidden");
+    window.showHome();
+  } catch (error) {
+    alert("Logout error: " + error.code);
+  }
 });
 </script>
 
