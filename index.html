@@ -5,95 +5,147 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NaveenMatka</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#f4f4f4;color:#171717;font-family:Arial,sans-serif}
-header{background:#c90024;color:white;padding:22px 15px;text-align:center}
-header h1{font-size:30px;font-weight:900;letter-spacing:1px}
-header p{font-size:12px;margin-top:6px;color:#ffe2e7}
-nav{background:#151515;padding:14px;text-align:center}
-nav a{color:white;text-decoration:none;margin:0 12px;font-size:13px;font-weight:bold}
-.banner{background:#fff;border-bottom:3px solid #c90024;padding:20px 12px;text-align:center}
-.banner h2{font-size:21px;color:#c90024}
-.banner p{font-size:13px;color:#555;margin-top:7px}
-.container{max-width:850px;margin:22px auto;padding:0 12px}
-.heading{background:#c90024;color:white;padding:13px;text-align:center;border-radius:5px;margin-bottom:15px;font-size:17px}
-.market{background:white;border-radius:7px;margin-bottom:13px;overflow:hidden;box-shadow:0 3px 12px #00000012;border:1px solid #e5e5e5}
-.market-head{background:#171717;color:white;padding:13px 15px;display:flex;justify-content:space-between;align-items:center}
-.market-head h3{font-size:16px}
-.tag{background:#c90024;padding:5px 9px;border-radius:3px;font-size:10px}
-.market-body{text-align:center;padding:20px}
-.result{font-size:29px;font-weight:900;letter-spacing:4px;color:#c90024}
-.status{font-size:11px;color:#888;margin-top:8px}
-.notice{background:white;padding:18px;border-left:4px solid #c90024;border-radius:5px;margin-top:22px;line-height:1.7}
-.notice h3{color:#c90024;margin-bottom:7px}
-footer{background:#151515;color:#bbb;text-align:center;padding:27px 15px;margin-top:35px;line-height:1.8;font-size:13px}
-footer strong{color:white;font-size:19px}
-@media(max-width:480px){
-header h1{font-size:26px}
-nav a{margin:0 7px;font-size:12px}
-.market-body{padding:17px}
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f4f4;color:#222}
+header{background:#c90018;color:white;text-align:center;padding:18px;font-size:26px;font-weight:bold}
+nav{background:#171717;color:white;padding:12px;text-align:center}
+.container{max-width:900px;margin:20px auto;padding:12px}
+.card{background:white;border:1px solid #ddd;border-radius:8px;padding:16px;margin-bottom:12px}
+.market{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.result{font-weight:bold;color:#c90018}
+button{background:#c90018;color:white;border:0;padding:12px 18px;border-radius:5px;cursor:pointer}
+input{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccc;border-radius:5px}
+.hidden{display:none}
+h2{margin-top:0}
+footer{background:#171717;color:white;text-align:center;padding:20px;margin-top:30px}
+.notice{background:#fff0f0;border-left:4px solid #c90018;padding:12px}
 </style>
 </head>
 <body>
 
-<header>
-<h1>NAVEENMATKA</h1>
-<p>YOUR MARKET, YOUR RESULTS</p>
-</header>
+<header>NAVEENMATKA</header>
+<nav>HOME | MARKET RESULTS | ADMIN LOGIN</nav>
 
-<nav>
-<a href="#home">HOME</a>
-<a href="#markets">MARKETS</a>
-<a href="#notice">NOTICE</a>
-</nav>
-
-<section class="banner" id="home">
-<h2>WELCOME TO NAVEENMATKA</h2>
-<p>Market Information & Result Updates</p>
-</section>
-
-<main class="container">
-<div class="heading" id="markets">TODAY'S MARKET RESULTS</div>
-
-<div id="market-list"></div>
-
-<div class="notice" id="notice">
-<h3>Website Notice</h3>
-<p>Welcome to NaveenMatka. यहाँ आपको विभिन्न Markets की जानकारी एक साफ-सुथरे और आसान डिज़ाइन में मिलेगी।</p>
+<div class="container" id="publicPage">
+<h2>Market Results</h2>
+<div id="markets"></div>
+<div class="card notice">
+Welcome to NaveenMatka. सभी Market Results एक ही जगह देखने के लिए आपका स्वागत है।
 </div>
-</main>
+<button onclick="showLogin()">Super Admin Login</button>
+</div>
+
+<div class="container hidden" id="loginPage">
+<div class="card">
+<h2>Super Admin Login</h2>
+<p>Firebase में बनाया हुआ Email और Password डालें।</p>
+<form id="loginForm">
+<label>Email</label>
+<input id="email" type="email" required placeholder="Enter email">
+<label>Password</label>
+<input id="password" type="password" required placeholder="Enter password">
+<button type="submit">LOGIN</button>
+</form>
+<p id="loginMessage"></p>
+<button onclick="showHome()">Back to Website</button>
+</div>
+</div>
+
+<div class="container hidden" id="dashboard">
+<div class="card">
+<h2>Super Admin Dashboard</h2>
+<p>Super Admin Login Successful!</p>
+<p>Welcome to NaveenMatka Control Panel.</p>
+<hr>
+<h3>Management Options</h3>
+<p>Market Management — Coming Next</p>
+<p>Admin Management — Coming Next</p>
+<p>Result Management — Coming Next</p>
+<p>Website Design Settings — Coming Next</p>
+<button id="logoutBtn">LOGOUT</button>
+</div>
+</div>
 
 <footer>
-<strong>NAVEENMATKA</strong>
-<p>Your Market, Your Results.</p>
-<p>© 2026 NaveenMatka. All Rights Reserved.</p>
+NaveenMatka – Your Market, Your Results.<br>
+© 2026 NaveenMatka. All Rights Reserved.
 </footer>
 
 <script>
-const markets = [
-"Sridevi",
-"Time Bazar",
-"Milan Day",
-"Rajdhani Day",
-"Kalyan",
-"Sridevi Night",
-"Milan Night"
+const marketNames = [
+"Sridevi","Time Bazar","Milan Day","Rajdhani Day",
+"Kalyan","Sridevi Night","Milan Night"
 ];
+document.getElementById("markets").innerHTML = marketNames.map(name => `
+<div class="card market">
+<strong>${name}</strong>
+<span class="result">--- --- ---</span>
+</div>`).join("");
 
-document.getElementById("market-list").innerHTML =
-markets.map(name => `
-<div class="market">
-<div class="market-head">
-<h3>${name}</h3>
-<span class="tag">RESULT</span>
-</div>
-<div class="market-body">
-<div class="result">---</div>
-<div class="status">Result not updated</div>
-</div>
-</div>
-`).join("");
+function showLogin(){
+document.getElementById("publicPage").classList.add("hidden");
+document.getElementById("loginPage").classList.remove("hidden");
+}
+function showHome(){
+document.getElementById("loginPage").classList.add("hidden");
+document.getElementById("publicPage").classList.remove("hidden");
+}
+function showDashboard(){
+document.getElementById("publicPage").classList.add("hidden");
+document.getElementById("loginPage").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+}
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBm0pMBDIRQ-OxQVo5qnaXCxSOCJWmS7YU",
+  authDomain: "naveenmatka.firebaseapp.com",
+  projectId: "naveenmatka",
+  storageBucket: "naveenmatka.firebasestorage.app",
+  messagingSenderId: "565650104390",
+  appId: "1:565650104390:web:0dad791428dffb776eea47",
+  measurementId: "G-XS0VS0GV1Z"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const message = document.getElementById("loginMessage");
+
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  try {
+    const credential = await signInWithEmailAndPassword(auth, email, password);
+    const roleDoc = await getDoc(doc(db, "roles", credential.user.uid));
+
+    if (roleDoc.exists() && roleDoc.data().role === "superadmin") {
+      message.textContent = "";
+      showDashboard();
+    } else {
+      await signOut(auth);
+      message.textContent = "Access Denied: Super Admin permission nahi hai.";
+    }
+  } catch (error) {
+    message.textContent = "Login failed. Email aur password check karein.";
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  await signOut(auth);
+  document.getElementById("dashboard").classList.add("hidden");
+  showHome();
+});
 </script>
 
 </body>
